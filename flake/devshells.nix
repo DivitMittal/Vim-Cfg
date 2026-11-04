@@ -7,19 +7,13 @@
 in {
   imports = [inputs.devshell.flakeModule];
 
-  perSystem = {
-    pkgs,
-    config,
-    ...
-  }: {
+  perSystem = {pkgs, ...}: {
     devshells.default = {
       devshell = rec {
         name = "Vim-Cfg";
         motd = "{202}Welcome to {91}${name} {202}devshell!{reset} \n $(menu)";
+        ## Git hooks are installed by `startup.git-hooks` in checks.nix
         startup = {
-          git-hooks.text = ''
-            ${config.pre-commit.installationScript}
-          '';
           apm-init.text = customLib.mkApmInit pkgs (customLib.mkApmBin pkgs);
         };
         packages = lib.attrsets.attrValues {
