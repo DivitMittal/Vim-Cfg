@@ -12,6 +12,7 @@ return {
     lazy = true,
     event = "VeryLazy",
     ft = { "org" },
+    cmd = { "Org" },
     opts = {
       -- Top level only, matching Doom's `org-agenda-files` default of (list org-directory)
       org_agenda_files = orgDir .. "/*.org",
